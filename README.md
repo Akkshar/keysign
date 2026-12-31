@@ -84,6 +84,6 @@ http://localhost:8080. Export the JSON into `data/samples/`, then build features
 | `pipeline/` | Feature extraction, baselines and models ([notes](pipeline/README.md)) |
 | `backend/` | FastAPI and WebSocket server, checks and alerts ([notes](backend/README.md)) |
 | `agent/` | Desktop app: keyboard hook, tray icon and window |
-| `ui/` | Main dashboard, with design credits ([notes](ui/README.md)) |
+| `ui/` | Main dashboard ([notes](ui/README.md)) |
 | `dashboard/` | Small fallback dashboard |
 | `docs/` | [Setup](docs/setup.md), [data format](docs/data-format.md), [demo runbook](docs/demo-runbook.md), [pitch and measured numbers](docs/pitch.md) |

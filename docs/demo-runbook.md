@@ -66,14 +66,14 @@ Terminal 2, backend (no auto-reload during the demo):
 
     uv run python -m backend --no-reload
 
-Terminal 3, dashboard (the team UI):
+Terminal 3, dashboard (the main UI):
 
     npm --prefix ui run dev
 
 Open two Chrome windows side by side, or one on the projector and one on
 the laptop screen:
 
-- http://localhost:5173 — the dashboard (team UI). This goes on the projector.
+- http://localhost:5173 — the dashboard (main UI). This goes on the projector.
   Fallback: `npm --prefix dashboard run dev` gives the minimal dashboard on http://localhost:5175.
 - http://localhost:8080 — the capture page. This stays on the laptop.
 
@@ -88,7 +88,7 @@ streams to the backend, so either window can be the typing surface.
 - [ ] http://localhost:8000/ shows `"alerts": "ntfy"` (topic picked up). If it
       says `log-only`, the env var isn't set in that terminal: close it, open a
       new one, start the backend again.
-- [ ] http://localhost:8000/api/alerts shows `"channel":"ntfy"` (the team UI has no channel tag; the lite dashboard does).
+- [ ] http://localhost:8000/api/alerts shows `"channel":"ntfy"` (the main UI has no channel tag; the lite dashboard does).
 - [ ] A types one sentence: distance settles near 1σ, Identity shows
       Akkshar Ranjan, State shows deep focus / engaged.
 - [ ] Phone test: `curl -d "KeySign check" https://ntfy.sh/<topic>` buzzes.
@@ -172,7 +172,7 @@ That's the duress case too, when it IS you, typing under pressure."
 **2:00 — Beat 4, drift (narrator, 30 s).** The real drift chart lives on the
 lite dashboard: have http://localhost:5175 open in a second tab (start it with
 `npm --prefix dashboard run dev`), scroll to the Drift panel, pick `mt_U`. The
-team UI's Drift view is illustrative only.
+main UI's Drift view is illustrative only.
 
 Say: "Fourth question: is the baseline moving over months? We don't have
 years of our own data yet, so this is public data: 22 people, 15,000

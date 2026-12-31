@@ -13,7 +13,7 @@ export interface HealthCondition {
   evidence: string;
   /** One sentence: what a person should do with it (see a physician). */
   action: string;
-  /** The teammate's non-diagnostic notice, shown on the detail pane. */
+  /** The non-diagnostic notice, shown on the detail pane. */
   clinicalNotice: string;
   iconSvg: React.ReactNode;
 }

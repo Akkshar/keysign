@@ -1,7 +1,7 @@
 # ui
 
-The demo dashboard: React + TypeScript + Tailwind + Three.js, designed by the
-team, wired to the live KeySign backend. Motion: Framer Motion for view and
+The demo dashboard: React + TypeScript + Tailwind + Three.js, wired to
+the live KeySign backend. Motion: Framer Motion for view and
 gauge transitions, GSAP for the `StrokeText` outline trace, React Bits
 Aceternity `ShootingStars`,
 `CardSpotlight`, `HoverBorderGradient`, `BackgroundLines` and
