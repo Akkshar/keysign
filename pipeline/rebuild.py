@@ -2,7 +2,7 @@
 The whole rebuild in one command, snapshot first:
 
     uv run python -m pipeline.rebuild                       # default inputs, see INPUTS
-    uv run python -m pipeline.rebuild --label utkarsh-10    # names the snapshot
+    uv run python -m pipeline.rebuild --label more-samples    # names the snapshot
     uv run python -m pipeline.rebuild --input more.json     # extra capture exports
 
 Steps, in order (each is the command from CLAUDE.md):

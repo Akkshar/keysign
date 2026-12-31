@@ -1,6 +1,7 @@
 # Raw keystroke data is personal. Keep it out of git by default.
 data/samples/*.json
 data/samples/*.csv
+keystrokes*.json
 *.local.json
 
 # Python

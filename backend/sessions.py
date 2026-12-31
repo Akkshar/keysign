@@ -5,7 +5,7 @@ head outputs). Nothing leaves the machine; the folder is gitignored.
 Set KEYSIGN_RECORD=0 to switch recording off.
 
 Why: a demo run IS data. When someone the system misjudges sits down (a
-stranger called "Utkarsh", a teammate called unknown), their typing is on
+stranger called "Typist C", a teammate called unknown), their typing is on
 disk afterwards and can be scored or turned into samples without asking
 them to record anything.
 

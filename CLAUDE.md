@@ -4,7 +4,7 @@ A behavioral vital-signs engine. It reads a person's keystroke timing and answer
 four questions from one signal: who is typing, what state they're in, whether
 something is wrong right now, and whether their baseline is drifting over time.
 
-Built for a 48-hour GDG hackathon at VIT Vellore. Team of 4.
+Built for a 48-hour GDG hackathon at VIT Vellore.
 
 ---
 
@@ -85,7 +85,7 @@ Clock started 2026-09-06 ~15:00 IST. R1 is at ~22:00 IST the same day (h7).
 R2 and R3 times TBC (assumed ~h30 and the final at ~h48).
 
 - **h0-h1 — data sprint, everyone.** DONE: 91 samples on the new page
-  (20/10 for Akkshar, 10/10 Shourya, 10/10 Utkarsh, 7/14 Akshaj) plus the 40
+  (20/10 for Akkshar, 10/10 Typist B, 10/10 Typist C, 7/14 Typist D) plus the 40
   older ones. `data/samples/all_new_page.json` is the merged, de-duplicated,
   name-normalised file. When more samples land, the one-shot way is
   `uv run python -m pipeline.rebuild --label <why>` (snapshots baselines, models,
@@ -103,16 +103,16 @@ R2 and R3 times TBC (assumed ~h30 and the final at ~h48).
   (per-user deep-focus / high-load cut-offs into the baselines; without it
   everyone reads "deep focus" all day).
   Unknown-user bar is 85% classifier confidence (team decision): a stranger is
-  never shown as a teammate, at the cost of Utkarsh being shown unknown about
-  half the time until he records more calm samples on the demo laptop.
+  never shown as a teammate, at the cost of Typist C being shown unknown about
+  half the time until they record more calm samples on the demo laptop.
   `data/samples/strangers.json` holds people recorded on the dashboard whose
   typing sits inside a teammate's calm spread (one so far, "Stranger 1", the
-  third party who kept being called Utkarsh). The identity head reports any
+  third party who kept being called Typist C). The identity head reports any
   class named "Stranger ..." as unknown. Add another with
   `uv run python -m backend.sessions export data/sessions/<file>.jsonl --user "Stranger 2" -o data/samples/stranger2.json`
   and merge into strangers.json. Strangers never go into features.csv, so
   they get no baseline. A person with fewer than 5 samples must not be added as a
-  class at all (measured: 2 samples of "Aditya" were recognised 23% of the time
+  class at all (measured: 2 samples of "Typist E" were recognised 23% of the time
   and stole 8 of Akkshar's windows); park them in `data/samples/pending_<name>.json`
   until there are more.
   Every live session is recorded to `data/sessions/` (see `backend/sessions.py`):
@@ -129,7 +129,7 @@ R2 and R3 times TBC (assumed ~h30 and the final at ~h48).
   `head(features, baseline, ctx) -> dict` plugged into the backend, plus its
   dashboard panel. Priorities, in order: Identity (open-set: classifier +
   "unknown" when distance to the claimed baseline is high), State
-  (supervised model on per-user z-scores, measured AUC 0.82; Gemini writes
+  (supervised model on per-user z-scores, the trained model scored AUC 0.66 on people it had not seen and is switched off, so a fixed rule runs; Gemini writes
   the plain-language explanation), Threat (distance threshold + silent push
   to a phone), Drift (chart only: Monkeytype weekly medians + CMU
   session-to-session, `data/external/monkeytype_weekly.csv`).
@@ -151,19 +151,6 @@ digraph timings help identity but hurt the baseline distance, so they are
 excluded from it; stress has a direction (faster, more errors, more pauses,
 more key overlap), so State is supervised on z-scores, not a distance; the
 public stress-logger labels do not separate and are used only for drift.
-
-## Team split
-
-- Person 1 — capture + feature pipeline (the shared core everyone depends on)
-- Person 2 — FastAPI backend + WebSocket streaming
-- Person 3 — React dashboard
-- Person 4 — the models, one head at a time
-
-**The blocking dependency:** the feature pipeline. Until it emits clean feature
-vectors, no head can be built and the dashboard has nothing to show. Strongest
-person on it, done first.
-
----
 
 ## The demo (the whole thing is one 3-minute live story)
 

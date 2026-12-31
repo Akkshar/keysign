@@ -13,12 +13,12 @@ baseline; this module only does the closed-set part.
 
 Train on the *windows* file: the backend scores 10 s windows, and a model
 trained on whole 70-key samples misreads short or unusually fast windows
-(measured: Shourya's fast windows were called Utkarsh 17-33% of the time;
+(measured: Typist B's fast windows were called Typist C 17-33% of the time;
 window-trained, held out by sample, that drops to 0-10%).
 
     from pipeline.identity import IdentityModel
     m = IdentityModel.load("data/models/identity.joblib")
-    m.predict(features_dict) -> {"user": "Shourya", "confidence": 0.81, "probs": {...}}
+    m.predict(features_dict) -> {"user": "Typist B", "confidence": 0.81, "probs": {...}}
 """
 from __future__ import annotations
 

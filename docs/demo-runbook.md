@@ -9,8 +9,8 @@ only thing that leaves it is the silent alert to the phone.
 | Role | Who | Why |
 |------|-----|-----|
 | Typist A (owner of the session) | Akkshar | 25-sample baseline, cleanest identity (96-99%) |
-| Typist B (takes the chair) | Shourya | furthest from A's baseline (4σ), strongest stress signal |
-| The interrupter | Utkarsh or Akshaj | stands behind A, counts down, talks over them |
+| Typist B (takes the chair) | the second enrolled person | furthest from A's baseline (4σ), strongest stress signal |
+| The interrupter | anyone else | stands behind A, counts down, talks over them |
 | Narrator | whoever is not typing | reads the beats below |
 
 Phone: the one with the ntfy app subscribed to the topic. Volume on.
@@ -145,7 +145,7 @@ A types with both hands faster than comfortable. It lifts within 5 seconds.
 keeps typing the same prompt. Don't touch the user field. Within about
 two seconds:
 
-- Identity flips to `Shourya` (or UNKNOWN USER if B is stressed), 3-4σ.
+- Identity flips to `Typist B` (or UNKNOWN USER if B is stressed), 3-4σ.
 - Threats view: Caution at once, then **Alert · intruder** after about six
   windows (~3 s) of identity naming B while the declared user is still A
   (the first seconds of any session never count, so B must keep typing).
@@ -154,7 +154,7 @@ two seconds:
   with 20-29 keys gives the classifier a median confidence of 0.79 and the head
   calls it "unknown" 58% of the time, while one with 50-69 keys gives 0.98 and
   16%. Hunt-and-peck through the swap and the alert still fires on distance, but
-  it names nobody. A steady sentence is what makes it say "Shourya" out loud.
+  it names nobody. A steady sentence is what makes it say "Typist B" out loud.
   The alert now waits a moment for that name (median 2 s, backend/actions.
   settle_identity), so a couple of seconds of continuous typing after the swap
   is what puts a name on the phone.
@@ -238,7 +238,7 @@ happens anyway, Settings -> Webcam burst switches it off for the demo.
 | Alert arrived, no photo on the phone | Settings: "Photo on intruder alert" must be On and the owner enrolled ("Enrol my face"). If the log says "matched owner", the person in frame scored under the owner's threshold: enrol five more frames in this lighting. Photos are always kept in data/alert_photos. |
 | A teammate shows as UNKNOWN USER | Their live typing is under the 85% confidence bar. Ten calm samples from them on this laptop, then `uv run python -m pipeline.rebuild` (snapshots first). |
 | Phone silent | Wifi. Say "the alert is in the local log" and open http://localhost:8000/api/alerts. |
-| Anything else | Replay. Capture page → Replay row → pick a sample → Replay. It streams a real recording at its original pace: `Shourya · stress` for the chair swap, `Akkshar Ranjan · calm` to reset. |
+| Anything else | Replay. Capture page → Replay row → pick a sample → Replay. It streams a real recording at its original pace: `Typist B · stress` for the chair swap, `Akkshar Ranjan · calm` to reset. |
 
 ## Reset between rehearsals
 

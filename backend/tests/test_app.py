@@ -300,7 +300,7 @@ def test_known_non_user_class_is_reported_unknown(client, monkeypatch, tmp_path)
             rows.append({"user": user, **backend.extract_features(typed(40, flight=fl + rng.normal(0, 6), hold=ho + rng.normal(0, 4)))})
     IdentityModel().fit(pd.DataFrame(rows), evaluate=False).save(tmp_path / "identity.joblib")
     monkeypatch.setattr(heads, "MODEL_PATH", tmp_path / "identity.joblib"); heads._model_cache.clear()
-    assert heads.is_non_user("Stranger 1") and heads.is_non_user("stranger") and not heads.is_non_user("Utkarsh")
+    assert heads.is_non_user("Stranger 1") and heads.is_non_user("stranger") and not heads.is_non_user("Typist C")
     with client.websocket_connect("/ws/capture") as cap:
         cap.send_json({"type": "hello", "user": "fast", "session": "s6"}); cap.receive_json()
         cap.send_json({"type": "events", "events": typed(40, flight=150, hold=90)})

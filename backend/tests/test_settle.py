@@ -162,17 +162,17 @@ def test_the_settle_names_the_nearest_teammate_when_the_vote_is_unsure(monkeypat
     says this is not the owner and the nearest teammate is well ahead, the settle says who."""
     monkeypatch.setattr(actions, "IDENTITY_HOOK", feed([
         {"user": "Owner", "unknown": True, "confidence": 0.62,
-         "closest": "Akshaj", "closest_confidence": 0.78, "matches_declared": False},
+         "closest": "Typist D", "closest_confidence": 0.78, "matches_declared": False},
         {"user": "Owner", "unknown": True, "confidence": 0.66,
-         "closest": "Akshaj", "closest_confidence": 0.83, "matches_declared": False},
+         "closest": "Typist D", "closest_confidence": 0.83, "matches_declared": False},
         {"user": "Owner", "unknown": True, "confidence": 0.70,
-         "closest": "Akshaj", "closest_confidence": 0.91, "matches_declared": False},
+         "closest": "Typist D", "closest_confidence": 0.91, "matches_declared": False},
     ]))
     out = actions.settle_identity(dict(ALERT))
-    assert out["confident"] is True and out["user"] == "Akshaj"
+    assert out["confident"] is True and out["user"] == "Typist D"
     assert out["sure"] is False          # named, but not by the five-way vote's own bar
     d = actions.decide({**ALERT, "identity_settled": out}, None)
-    assert d["lock"] is True and "Akshaj" in d["why"]
+    assert d["lock"] is True and "Typist D" in d["why"]
 
 
 def test_a_weak_closest_is_not_enough_to_name_anybody(monkeypatch):
@@ -180,7 +180,7 @@ def test_a_weak_closest_is_not_enough_to_name_anybody(monkeypatch):
     saying nothing."""
     monkeypatch.setattr(actions, "IDENTITY_HOOK", feed([
         {"user": "Owner", "unknown": True, "confidence": 0.4,
-         "closest": "Akshaj", "closest_confidence": 0.33, "matches_declared": False},
+         "closest": "Typist D", "closest_confidence": 0.33, "matches_declared": False},
     ]))
     out = actions.settle_identity(dict(ALERT))
     assert out is not None and out["confident"] is False

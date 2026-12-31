@@ -33,9 +33,9 @@ MODEL_PATH = ROOT / "data" / "models" / "identity.joblib"
 UNKNOWN_CONF = 0.85      # classifier confidence below this on most of the last VOTES windows -> unknown.
                          # Team decision (2026-09-07): a stranger must never be shown as a teammate, so
                          # the bar is 85%. Measured cost on held-out live windows with the live turns in
-                         # training: Utkarsh is shown unknown ~48% of the time, Akkshar ~28%, Akshaj and
-                         # Shourya ~0%. At 0.70 it would be 19% / 9% / 0 / 0 but a stranger called
-                         # Shourya at 77% would pass. Fix for Utkarsh: more calm samples on the demo laptop.
+                         # training: Typist C is shown unknown ~48% of the time, Akkshar ~28%, Typist D and
+                         # Typist B ~0%. At 0.70 it would be 19% / 9% / 0 / 0 but a stranger called
+                         # Typist B at 77% would pass. Fix for Typist C: more calm samples on the demo laptop.
 DECLARED_CLEAR = 0.45    # ... and back above this to be called them again. Hysteresis, because a
                          # single borderline window in the middle of a run should not reset the
                          # intruder clock: measured on a replayed swap, P(owner) sat at 0.02-0.10 for
@@ -201,7 +201,7 @@ THREAT_PERSIST = 6           # consecutive ticks (>= 3 s of typing) above THREAT
                              # full load. Intruder alerts are not gated: an impostor need not be stressed.
 INTRUDER_PERSIST = 6         # or: identity disagrees with the declared user for this many consecutive
                              # ticks while EITHER the typing is at least THREAT_WARN off OR the identity
-                             # vote is confident (not low_confidence). Akshaj under Akkshar's name sits
+                             # vote is confident (not low_confidence). Typist D under Akkshar's name sits
                              # at 1.2-1.9 sigma (they type alike) yet identity names him on every window
                              # at 90-100%. Measured on 37 recorded teammate turns: false intruder alerts
                              # on the right person 1/37 with or without the confidence clause; swaps

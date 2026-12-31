@@ -110,8 +110,8 @@ def import_profile(archive: Path | str, overwrite: bool = False) -> dict:
 
 
 # ---------------------------------------------------------------- CLI
-#   uv run python -m backend.profile_io export "Akshaj Munjal" -o akshaj.keysign
-#   uv run python -m backend.profile_io import akshaj.keysign
+#   uv run python -m backend.profile_io export "Your Name" -o you.keysign
+#   uv run python -m backend.profile_io import you.keysign
 def _main(argv: list[str] | None = None) -> int:
     import argparse
 

@@ -120,7 +120,7 @@ Say them, do not read them.
 | Claim | Number | Where it comes from |
 |---|---|---|
 | Identity, cross-validated | **95.6%** on 2074 live-shaped windows, 5 classes, chance 20% | `pipeline.identity eval data/features_windows.csv` |
-| Biggest confusion | Akkshar/Akshaj 19 windows each way; Shourya/Utkarsh 17 and 14 | same confusion matrix |
+| Biggest confusion | Akkshar/Typist D 19 windows each way; Typist B/Typist C 17 and 14 | same confusion matrix |
 | Face, called the owner | 33 frames, 0.42–0.87, median 0.68 | `data/alert_photos/*.json` |
 | Face, called somebody else | 25 frames, 0.11–0.25, median 0.21 | same |
 | Face thresholds | match ≥ 0.40, reject < 0.25 | `backend/faces.py` |

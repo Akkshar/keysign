@@ -3,9 +3,9 @@ Snapshot and restore everything a rebuild overwrites, so adding data is an
 experiment, not a bet. Baselines, models, samples and feature tables are
 gitignored (personal data), so this is the only undo.
 
-    uv run python -m pipeline.snapshot save --label before-utkarsh-samples
+    uv run python -m pipeline.snapshot save --label before-new-samples
     uv run python -m pipeline.snapshot list
-    uv run python -m pipeline.snapshot restore 2026-09-07_1130_before-utkarsh-samples
+    uv run python -m pipeline.snapshot restore 2026-09-07_1130_before-new-samples
     uv run python -m pipeline.snapshot restore latest
 
 `restore` first saves an automatic snapshot of the current state (label
